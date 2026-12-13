@@ -1,0 +1,6 @@
+-r requirements.txt
+# CUDA 12.6, torch устанавливается отдельной командой из README.
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
