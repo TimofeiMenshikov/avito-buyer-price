@@ -11,7 +11,7 @@ if [[ $(uname -s) == Darwin ]]; then
 fi
 answer=${ANSWER:-answer.csv}
 cache="$PRIVATE/encoders/artifacts"
-out="$PRIVATE/result"
+out="$PRIVATE/precision"
 
 PYTHONPATH=src python -m unittest discover -s tests -q
 python src/split.py --data "$DATA" --out "$PRIVATE"
@@ -36,7 +36,9 @@ done
 python src/forms.py --work "$PRIVATE/candidates"
 python src/dialog.py --data "$DATA" --work "$PRIVATE"
 python src/expand.py --work "$PRIVATE" --data "$DATA"
-OMP_NUM_THREADS=1 python src/predict.py --out "$out" --eval
+python src/rankers.py final
+python src/rankers.py eval
+OMP_NUM_THREADS=1 python src/precision.py --out "$out" --eval
 if [[ -e "$answer" ]]; then
   cmp "$out/answer.csv" "$answer" || { echo "Choose a new ANSWER path to preserve the existing file." >&2; exit 1; }
 else
